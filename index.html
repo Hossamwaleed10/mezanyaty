@@ -10,7 +10,7 @@
 <style>
 :root {
   --bg: #f4f2fc;
-  --surface: rgba(255, 255, 255, 0.88);
+  --surface: #ffffff;
   --surface-solid: #ffffff;
   --surface-alt: #f8f6ff;
   --ink: #1e1b38;
@@ -25,13 +25,12 @@
   --orange-soft: #fef3c7;
   --red: #e11d48;
   --red-soft: #ffe4e6;
-  --shadow: 0 12px 32px rgba(72, 48, 168, 0.08);
-  --glass-blur: blur(12px);
+  --shadow: 0 6px 20px rgba(72, 48, 168, 0.06);
 }
 
 [data-theme="dark"] {
   --bg: #0f0e1a;
-  --surface: rgba(26, 24, 43, 0.88);
+  --surface: #1a182b;
   --surface-solid: #1a182b;
   --surface-alt: #232038;
   --ink: #f3f1ff;
@@ -46,18 +45,17 @@
   --orange-soft: rgba(245, 158, 11, 0.15);
   --red: #fb7185;
   --red-soft: rgba(251, 113, 133, 0.15);
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
   background-image: radial-gradient(circle at 10% 10%, var(--primary-soft) 0%, transparent 45%),
                     radial-gradient(circle at 90% 85%, var(--teal-soft) 0%, transparent 45%);
   color: var(--ink);
   font-family: 'Cairo', Tahoma, Arial, sans-serif;
-  transition: background 0.25s, color 0.25s;
   min-height: 100vh;
 }
 
@@ -71,7 +69,6 @@ header {
   flex-wrap: wrap;
   margin-bottom: 24px;
   background: var(--surface);
-  backdrop-filter: var(--glass-blur);
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: 16px 20px;
@@ -84,7 +81,7 @@ header {
   background: linear-gradient(135deg, var(--primary), var(--teal));
   color: #fff; display: grid; place-items: center;
   font-size: 24px; font-weight: 900;
-  box-shadow: 0 8px 20px rgba(99, 71, 209, 0.28);
+  box-shadow: 0 6px 16px rgba(99, 71, 209, 0.24);
 }
 h1 { font-size: 24px; font-weight: 900; margin: 0; line-height: 1.2; }
 .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
@@ -101,7 +98,7 @@ input, select, button {
   border: 1px solid var(--line);
   background: var(--surface-solid);
   color: var(--ink);
-  transition: all 0.18s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 input, select { width: 100%; }
 input:focus, select:focus {
@@ -133,11 +130,11 @@ button.icon-btn {
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
 .card, .panel {
   background: var(--surface);
-  backdrop-filter: var(--glass-blur);
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: 18px;
   box-shadow: var(--shadow);
+  contain: content;
 }
 .card { position: relative; overflow: hidden; }
 .card::before {
@@ -182,7 +179,7 @@ form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .donut {
   width: 100%; height: 100%; border-radius: 50%;
   background: conic-gradient(var(--line) 0% 100%);
-  display: grid; place-items: center; transition: background 0.3s;
+  display: grid; place-items: center;
 }
 .donut-hole {
   width: 92px; height: 92px; border-radius: 50%;
@@ -204,7 +201,7 @@ form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 .statline { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; margin: 10px 0 5px; }
 .progress { height: 8px; background: var(--surface-alt); border-radius: 20px; overflow: hidden; margin-bottom: 6px; border: 1px solid var(--line); }
-.bar { height: 100%; width: 0; border-radius: 20px; background: linear-gradient(90deg, var(--primary), var(--primary-dark)); transition: width 0.35s ease; }
+.bar { height: 100%; width: 0; border-radius: 20px; background: linear-gradient(90deg, var(--primary), var(--primary-dark)); transition: width 0.3s ease; }
 .bar.teal { background: linear-gradient(90deg, #34d399, var(--teal)); }
 .bar.orange { background: linear-gradient(90deg, #fbbf24, var(--orange)); }
 
@@ -238,7 +235,7 @@ td.num { text-align: right; white-space: nowrap; font-weight: 700; }
 }
 .edit-link:hover { color: var(--primary); transform: none; }
 
-.daily-day { cursor: pointer; transition: background 0.15s; }
+.daily-day { cursor: pointer; }
 .daily-day:hover td { background: var(--primary-soft); }
 .daily-day.selected td { background: var(--primary-soft); font-weight: 800; }
 .daily-details { margin-top: 18px; padding-top: 16px; border-top: 2px dashed var(--line); }
@@ -248,15 +245,15 @@ td.num { text-align: right; white-space: nowrap; font-weight: 700; }
 
 /* Custom Modal & Toast */
 .modal-backdrop {
-  position: fixed; inset: 0; background: rgba(15, 14, 26, 0.55);
-  backdrop-filter: blur(4px); display: grid; place-items: center;
-  padding: 16px; z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  position: fixed; inset: 0; background: rgba(15, 14, 26, 0.6);
+  display: grid; place-items: center;
+  padding: 16px; z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.18s;
 }
 .modal-backdrop.open { opacity: 1; pointer-events: auto; }
 .modal-box {
   background: var(--surface-solid); border: 1px solid var(--line);
   border-radius: 20px; padding: 22px; width: 100%; max-width: 400px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.25); transform: scale(0.95); transition: transform 0.2s;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.25); transform: scale(0.96); transition: transform 0.18s;
 }
 .modal-backdrop.open .modal-box { transform: scale(1); }
 .modal-box h3 { margin: 0 0 10px; font-size: 18px; }
@@ -271,11 +268,11 @@ td.num { text-align: right; white-space: nowrap; font-weight: 700; }
   background: var(--surface-solid); color: var(--ink);
   border: 1px solid var(--line); border-right: 4px solid var(--teal);
   padding: 12px 16px; border-radius: 14px; font-size: 13.5px; font-weight: 700;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-  animation: slideIn 0.25s ease forwards;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+  animation: slideIn 0.2s ease forwards;
 }
 .toast.error { border-right-color: var(--red); }
-@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 820px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
@@ -496,509 +493,4 @@ const WEEK_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأر
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   $('themeToggle').textContent = t === 'dark' ? '☀️' : '🌙';
-  localStorage.setItem(THEME_KEY, t);
-}
-applyTheme(localStorage.getItem(THEME_KEY) || 'light');
-$('themeToggle').onclick = () => {
-  const cur = document.documentElement.getAttribute('data-theme');
-  applyTheme(cur === 'dark' ? 'light' : 'dark');
-};
-
-// Toast notifications
-function showToast(msg, isError = false) {
-  const el = document.createElement('div');
-  el.className = 'toast' + (isError ? ' error' : '');
-  el.textContent = msg;
-  $('toastContainer').appendChild(el);
-  setTimeout(() => {
-    el.style.opacity = '0';
-    el.style.transition = 'opacity 0.25s';
-    setTimeout(() => el.remove(), 250);
-  }, 3000);
-}
-
-// Custom Modal helper
-function openModal({ title, desc = '', inputHtml = '', confirmText = 'حفظ', isDanger = false, onConfirm }) {
-  $('modalTitle').textContent = title;
-  $('modalDesc').textContent = desc;
-  $('modalDesc').style.display = desc ? 'block' : 'none';
-  $('modalBody').innerHTML = inputHtml;
-  const confirmBtn = $('modalConfirm');
-  confirmBtn.textContent = confirmText;
-  confirmBtn.className = isDanger ? 'danger' : '';
-  $('customModal').classList.add('open');
-
-  const close = () => $('customModal').classList.remove('open');
-  $('modalCancel').onclick = close;
-  confirmBtn.onclick = () => {
-    if (onConfirm() !== false) close();
-  };
-  const firstInput = $('modalBody').querySelector('input, select');
-  if (firstInput) setTimeout(() => firstInput.focus(), 50);
-}
-
-// Data migration & loading
-const v2 = JSON.parse(localStorage.getItem('moneyManagerArabic_v2') || 'null');
-let data = JSON.parse(localStorage.getItem(KEY) || 'null');
-if (!data) {
-  data = { entries: [], incomes: {}, savedMonths: {}, opening: v2?.opening || 0 };
-  if (v2) {
-    data.entries = (v2.entries || []).map(e => ({ ...e, category: e.category || 'fixed' }));
-    data.incomes = v2.incomes || {};
-    data.savedMonths = v2.savedMonths || {};
-  } else {
-    const v1 = JSON.parse(localStorage.getItem('moneyManagerArabic_v1') || 'null');
-    if (v1) {
-      for (const e of v1.entries || []) {
-        if (e.kind === 'income') {
-          let m = e.date.slice(0, 7);
-          data.incomes[m] = (data.incomes[m] || 0) + e.amount;
-        } else {
-          data.entries.push({ ...e, category: 'fixed' });
-        }
-      }
-      data.savedMonths = v1.savedMonths || {};
-      data.opening = v1.opening || 0;
-    }
-  }
-}
-
-const now = new Date();
-const pad = n => String(n).padStart(2, '0');
-const monthNow = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
-$('month').value = monthNow;
-$('date').value = `${monthNow}-${pad(now.getDate())}`;
-let selectedDay = null;
-
-function persist() {
-  localStorage.setItem(KEY, JSON.stringify(data));
-  render();
-}
-
-function money(n) {
-  return new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 2 }).format(n) + ' ج.م';
-}
-
-function calc(s) {
-  s = String(s)
-    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
-    .replace(/٫/g, '.')
-    .replace(/٬/g, '')
-    .replace(/,/g, '.')
-    .replace(/×/g, '*')
-    .replace(/[÷]/g, '/')
-    .replace(/[−–]/g, '-')
-    .replace(/\s/g, '');
-  if (!s || !/^[0-9+\-*/().]+$/.test(s)) throw Error('راجع الأرقام والعمليات الحسابية');
-  const val = Function('"use strict";return (' + s + ')')();
-  if (!Number.isFinite(val) || val < 0) throw Error('الناتج لازم يكون رقم غير سالب');
-  return Math.round(val * 100) / 100;
-}
-
-// Live formula preview
-function bindPreview(inputId, previewId) {
-  const inp = $(inputId), prev = $(previewId);
-  const update = () => {
-    const raw = inp.value.trim();
-    if (!raw || /^[0-9.٠-٩٫]+$/.test(raw)) {
-      prev.style.display = 'none';
-      return;
-    }
-    prev.style.display = 'inline-block';
-    try {
-      const res = calc(raw);
-      prev.className = 'live-preview';
-      prev.textContent = '= ' + money(res);
-    } catch {
-      prev.className = 'live-preview err';
-      prev.textContent = 'صيغة غير مكتملة';
-    }
-  };
-  inp.addEventListener('input', update);
-}
-bindPreview('amount', 'amountPreview');
-bindPreview('monthlyIncome', 'incomePreview');
-
-function totals(m) {
-  let es = data.entries.filter(x => x.date.startsWith(m));
-  return {
-    es,
-    income: Number(data.incomes[m] || 0),
-    fixed: es.filter(x => (x.category || 'fixed') === 'fixed').reduce((a, x) => a + x.amount, 0),
-    personal: es.filter(x => x.category === 'personal').reduce((a, x) => a + x.amount, 0)
-  };
-}
-
-function savedBefore(m) {
-  return data.opening + Object.entries(data.savedMonths).filter(([k]) => k < m).reduce((a, [, v]) => a + v, 0);
-}
-
-function render() {
-  const m = $('month').value || monthNow;
-  const t = totals(m);
-  const expense = t.fixed + t.personal;
-  const remain = t.income - expense;
-  const base = t.income || 0;
-
-  $('incomeTotal').textContent = money(t.income);
-  $('expenseTotal').textContent = money(expense);
-  $('remaining').textContent = money(remain);
-  $('remaining').className = 'amount ' + (remain >= 0 ? 'orange' : 'red');
-
-  $('monthlyIncome').value = data.incomes[m] ?? '';
-  $('incomePreview').style.display = 'none';
-  $('fixedTotal').textContent = money(t.fixed);
-  $('personalTotal').textContent = money(t.personal);
-  $('savingsTotal').textContent = money(data.opening + Object.values(data.savedMonths).reduce((a, b) => a + b, 0));
-  $('beforeSavings').textContent = money(savedBefore(m));
-
-  const pct = x => (base ? Math.round((x / base) * 100) : 0);
-  const fp = pct(t.fixed), pp = pct(t.personal), ep = pct(expense), rp = pct(remain);
-
-  $('fixedPct').textContent = fp + '%';
-  $('personalPct').textContent = pp + '%';
-  $('expensePct').textContent = ep + '%';
-  $('remainPct').textContent = rp + '%';
-  $('donutPct').textContent = ep + '%';
-
-  [['fixedBar', fp], ['personalBar', pp], ['expenseBar', ep], ['remainBar', rp]].forEach(([id, p]) => {
-    $(id).style.width = Math.max(0, Math.min(100, p)) + '%';
-  });
-
-  // Update Donut Chart
-  if (base > 0 && expense > 0) {
-    const fDeg = Math.min(100, Math.max(0, (t.fixed / base) * 100));
-    const pDeg = Math.min(100, fDeg + Math.max(0, (t.personal / base) * 100));
-    $('expenseDonut').style.background = `conic-gradient(var(--teal) 0% ${fDeg}%, var(--orange) ${fDeg}% ${pDeg}%, var(--line) ${pDeg}% 100%)`;
-  } else {
-    $('expenseDonut').style.background = `conic-gradient(var(--line) 0% 100%)`;
-  }
-
-  // Daily Summary Table
-  const byDay = {};
-  t.es.forEach(x => {
-    const d = x.date;
-    if (!byDay[d]) byDay[d] = { fixed: 0, personal: 0 };
-    byDay[d][(x.category || 'fixed') === 'personal' ? 'personal' : 'fixed'] += x.amount;
-  });
-
-  const dailyBody = $('dailyEntries');
-  dailyBody.innerHTML = '';
-  const [yy, mm] = m.split('-').map(Number);
-  const daysInMonth = new Date(yy, mm, 0).getDate();
-  let cumulativeExpense = 0;
-
-  for (let day = 1; day <= daysInMonth; day++) {
-    const d = m + '-' + pad(day);
-    const dayName = WEEK_DAYS[new Date(yy, mm - 1, day).getDay()];
-    const r = byDay[d] || { fixed: 0, personal: 0 };
-    const dayExpense = r.fixed + r.personal;
-    cumulativeExpense += dayExpense;
-    const remainingAtDay = t.income - cumulativeExpense;
-
-    const tr = document.createElement('tr');
-    tr.className = 'daily-day' + (selectedDay === d ? ' selected' : '');
-    tr.title = 'اضغط لعرض تفاصيل اليوم';
-
-    const dayTd = document.createElement('td');
-    dayTd.className = 'day-cell';
-    dayTd.innerHTML = `<span class="day-num">${day}</span> <span class="day-name">(${dayName})</span>`;
-    tr.appendChild(dayTd);
-
-    [money(r.fixed), money(r.personal), money(dayExpense), money(remainingAtDay)].forEach((v, i) => {
-      const td = document.createElement('td');
-      td.textContent = v;
-      td.className = 'num';
-      if (i === 3) td.style.color = remainingAtDay >= 0 ? 'var(--orange)' : 'var(--red)';
-      tr.appendChild(td);
-    });
-
-    tr.onclick = () => {
-      selectedDay = selectedDay === d ? null : d;
-      render();
-    };
-    dailyBody.appendChild(tr);
-  }
-
-  $('dailyFixedTotal').textContent = money(t.fixed);
-  $('dailyPersonalTotal').textContent = money(t.personal);
-  $('dailyAllTotal').textContent = money(expense);
-  $('dailyRemainingTotal').textContent = money(remain);
-  $('dailyRemainingTotal').style.color = remain >= 0 ? 'var(--orange)' : 'var(--red)';
-
-  // Daily Details Section
-  const details = $('dailyDetails');
-  if (selectedDay && selectedDay.slice(0, 7) === m) {
-    details.hidden = false;
-    const selDayNum = Number(selectedDay.slice(8, 10));
-    const selDayName = WEEK_DAYS[new Date(yy, mm - 1, selDayNum).getDay()];
-    $('detailsTitle').textContent = `تفاصيل مصروفات يوم ${selDayNum} (${selDayName})`;
-    const body = $('entries');
-    body.innerHTML = '';
-    const filter = $('filter').value;
-    const shown = t.es.filter(x => x.date === selectedDay && (filter === 'all' || (x.category || 'fixed') === filter));
-
-    if (!shown.length) {
-      body.innerHTML = '<tr><td colspan="4" class="empty">لا توجد مصروفات مسجلة في اليوم ده</td></tr>';
-    }
-
-    shown.slice().sort((a, b) => a.id - b.id).forEach(x => {
-      const cat = x.category || 'fixed';
-      const tr = document.createElement('tr');
-
-      // Category toggle
-      const tdType = document.createElement('td');
-      const tagBtn = document.createElement('button');
-      tagBtn.className = 'tag ' + cat;
-      tagBtn.textContent = cat === 'personal' ? 'مصروف شخصي' : 'التزامات شهرية';
-      tagBtn.title = 'اضغط للتبديل بين التزامات وشخصي';
-      tagBtn.onclick = () => {
-        x.category = cat === 'personal' ? 'fixed' : 'personal';
-        persist();
-        showToast('تم تغيير تصنيف المصروف');
-      };
-      tdType.appendChild(tagBtn);
-      tr.appendChild(tdType);
-
-      // Description edit
-      const tdDesc = document.createElement('td');
-      const descBtn = document.createElement('button');
-      descBtn.className = 'edit-link';
-      descBtn.textContent = x.desc;
-      descBtn.onclick = () => {
-        openModal({
-          title: 'تعديل عنوان المصروف',
-          inputHtml: `<input id="modalEditDesc" value="${x.desc.replace(/"/g, '&quot;')}" maxlength="70">`,
-          onConfirm: () => {
-            const val = $('modalEditDesc').value.trim();
-            if (!val) { showToast('العنوان لا يمكن أن يكون فارغاً', true); return false; }
-            x.desc = val;
-            persist();
-            showToast('تم تعديل العنوان');
-          }
-        });
-      };
-      tdDesc.appendChild(descBtn);
-      tr.appendChild(tdDesc);
-
-      // Amount edit
-      const tdAmt = document.createElement('td');
-      tdAmt.className = 'num';
-      const amtBtn = document.createElement('button');
-      amtBtn.className = 'edit-link';
-      amtBtn.textContent = money(x.amount);
-      amtBtn.onclick = () => {
-        openModal({
-          title: `تعديل مبلغ "${x.desc}"`,
-          desc: 'تقدر تكتب رقم مباشر أو عملية حسابية (مثل 150+50)',
-          inputHtml: `<input id="modalEditAmt" type="text" inputmode="decimal" value="${x.amount}">`,
-          onConfirm: () => {
-            try {
-              x.amount = calc($('modalEditAmt').value);
-              persist();
-              showToast('تم تحديث المبلغ');
-            } catch (err) {
-              showToast(err.message, true);
-              return false;
-            }
-          }
-        });
-      };
-      tdAmt.appendChild(amtBtn);
-      tr.appendChild(tdAmt);
-
-      // Delete
-      const tdDel = document.createElement('td');
-      const delBtn = document.createElement('button');
-      delBtn.className = 'danger';
-      delBtn.textContent = 'حذف';
-      delBtn.onclick = () => {
-        openModal({
-          title: 'حذف المصروف',
-          desc: `هل أنت متأكد من حذف "${x.desc}" بقيمة ${money(x.amount)}؟`,
-          confirmText: 'نعم، احذف',
-          isDanger: true,
-          onConfirm: () => {
-            data.entries = data.entries.filter(y => y.id !== x.id);
-            persist();
-            showToast('تم حذف المصروف');
-          }
-        });
-      };
-      tdDel.appendChild(delBtn);
-      tr.appendChild(tdDel);
-
-      body.appendChild(tr);
-    });
-  } else {
-    selectedDay = null;
-    details.hidden = true;
-    $('entries').innerHTML = '';
-  }
-
-  const done = Object.hasOwn(data.savedMonths, m);
-  $('saveMonth').disabled = done || remain <= 0;
-  $('saveMonth').textContent = done ? 'تم ترحيل ادخار هذا الشهر ✓' : 'ترحيل المتبقي للمدخرات';
-  $('saveHint').textContent = done
-    ? 'تم ترحيل ' + money(data.savedMonths[m]) + ' لهذا الشهر بالفعل.'
-    : 'المتاح للترحيل حالياً: ' + money(Math.max(0, remain));
-}
-
-// Form Handlers
-$('incomeForm').onsubmit = e => {
-  e.preventDefault();
-  try {
-    data.incomes[$('month').value] = calc($('monthlyIncome').value);
-    persist();
-    showToast('تم حفظ الدخل الشهري بنجاح');
-  } catch (err) {
-    showToast(err.message, true);
-  }
-};
-
-$('expenseForm').onsubmit = e => {
-  e.preventDefault();
-  try {
-    const amount = calc($('amount').value);
-    const date = $('date').value;
-    if (date.slice(0, 7) !== $('month').value) {
-      showToast('اختار تاريخ من نفس الشهر المعروض بالأعلى', true);
-      return;
-    }
-    data.entries.push({
-      id: Date.now() + Math.random(),
-      date,
-      desc: $('desc').value.trim(),
-      amount,
-      category: $('category').value
-    });
-    $('desc').value = '';
-    $('amount').value = '';
-    $('amountPreview').style.display = 'none';
-    selectedDay = date;
-    persist();
-    showToast('تمت إضافة المصروف بنجاح');
-  } catch (err) {
-    showToast(err.message, true);
-  }
-};
-
-$('month').onchange = () => {
-  selectedDay = null;
-  render();
-  $('date').value = $('month').value + '-01';
-};
-
-$('filter').onchange = render;
-
-// Calculator Buttons
-document.querySelectorAll('[data-op]').forEach(b => {
-  b.onclick = () => {
-    const a = $('amount');
-    const s = a.selectionStart ?? a.value.length;
-    const e = a.selectionEnd ?? a.value.length;
-    const o = b.dataset.op;
-    a.value = a.value.slice(0, s) + o + a.value.slice(e);
-    a.focus();
-    a.setSelectionRange(s + o.length, s + o.length);
-    a.dispatchEvent(new Event('input'));
-  };
-});
-
-$('backspace').onclick = () => {
-  const a = $('amount');
-  let s = a.selectionStart ?? a.value.length;
-  const e = a.selectionEnd ?? a.value.length;
-  if (s === e && s > 0) s--;
-  a.value = a.value.slice(0, s) + a.value.slice(e);
-  a.focus();
-  a.setSelectionRange(s, s);
-  a.dispatchEvent(new Event('input'));
-};
-
-$('clearAmount').onclick = () => {
-  $('amount').value = '';
-  $('amountPreview').style.display = 'none';
-  $('amount').focus();
-};
-
-// Savings Actions
-$('saveMonth').onclick = () => {
-  const m = $('month').value;
-  const t = totals(m);
-  const r = t.income - t.fixed - t.personal;
-  if (r <= 0 || Object.hasOwn(data.savedMonths, m)) return;
-  openModal({
-    title: 'ترحيل المتبقي للمدخرات',
-    desc: `سيتم إضافة مبلغ ${money(r)} إلى رصيد مدخراتك التراكمية. هل تريد المتابعة؟`,
-    confirmText: 'ترحيل الآن',
-    onConfirm: () => {
-      data.savedMonths[m] = r;
-      persist();
-      showToast('تم ترحيل المدخرات بنجاح');
-    }
-  });
-};
-
-$('setOpening').onclick = () => {
-  openModal({
-    title: 'تحديد مدخرات البداية',
-    desc: 'أدخل إجمالي مدخراتك السابقة قبل استخدام التطبيق (بالجنيه):',
-    inputHtml: `<input id="modalOpeningInp" type="text" inputmode="decimal" value="${data.opening}">`,
-    onConfirm: () => {
-      try {
-        data.opening = calc($('modalOpeningInp').value);
-        persist();
-        showToast('تم تحديث مدخرات البداية');
-      } catch (err) {
-        showToast(err.message, true);
-        return false;
-      }
-    }
-  });
-};
-
-// Export / Import / Reset
-$('export').onclick = () => {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `نسخة-ميزانيتي-${monthNow}.json`;
-  a.click();
-  URL.revokeObjectURL(a.href);
-  showToast('تم تحميل النسخة الاحتياطية');
-};
-
-$('importFile').onchange = async e => {
-  const f = e.target.files[0];
-  if (!f) return;
-  try {
-    const d = JSON.parse(await f.text());
-    if (!Array.isArray(d.entries) || typeof d.incomes !== 'object' || typeof d.savedMonths !== 'object') throw Error();
-    data = d;
-    persist();
-    showToast('تم استيراد البيانات بنجاح');
-  } catch {
-    showToast('ملف النسخة الاحتياطية غير صالح', true);
-  }
-  e.target.value = '';
-};
-
-$('reset').onclick = () => {
-  openModal({
-    title: 'مسح جميع البيانات',
-    desc: 'تحذير: سيتم مسح كل الدخل والمصروفات والمدخرات نهائياً من هذا المتصفح. هل أنت متأكد؟',
-    confirmText: 'مسح الكل نهائياً',
-    isDanger: true,
-    onConfirm: () => {
-      data = { entries: [], incomes: {}, savedMonths: {}, opening: 0 };
-      persist();
-      showToast('تم مسح جميع البيانات');
-    }
-  });
-};
-
-render();
-</script>
-</body>
-</html>
+  localStorage
